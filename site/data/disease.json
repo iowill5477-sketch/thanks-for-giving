@@ -8,7 +8,7 @@
           "region": "경기",
           "place": "양평",
           "date": "2026-12-30",
-          "count": 2
+          "count": 3
         },
         {
           "disease": "브루셀라",
@@ -99,7 +99,7 @@
           "region": "제주",
           "place": "서귀포",
           "date": "2026-12-17",
-          "count": 2
+          "count": 3
         },
         {
           "disease": "결핵",
@@ -218,14 +218,14 @@
           "region": "전남",
           "place": "장흥",
           "date": "2026-12-02",
-          "count": 2
+          "count": 3
         },
         {
           "disease": "럼피스킨",
           "region": "충남",
           "place": "천안",
           "date": "2026-12-02",
-          "count": 2
+          "count": 1
         },
         {
           "disease": "럼피스킨",
@@ -240,13 +240,6 @@
           "place": "영암",
           "date": "2026-12-01",
           "count": 2
-        },
-        {
-          "disease": "럼피스킨",
-          "region": "전남",
-          "place": "강진",
-          "date": "2026-12-01",
-          "count": 1
         },
         {
           "disease": "럼피스킨",
