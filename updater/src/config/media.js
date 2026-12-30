@@ -26,6 +26,20 @@ export const NEWS_SOURCES = [
   { name: '라이브뉴스', url: 'https://www.livesnews.com/data/rss/news.xml' },
 ]
 
+// 해외 낙농 매체(RSS). 사이트에는 바로 나오지 않고, 아침 에이전트가 골라 한국어로 풀이할 때 쓴다
+export const OVERSEAS_SOURCES = [
+  { name: 'DairyReporter', url: 'https://www.dairyreporter.com/arc/outboundfeeds/rss/' },
+  { name: 'eDairy News', url: 'https://en.edairynews.com/feed/' },
+  { name: 'Dairy Global', url: 'https://www.dairyglobal.net/feed/' },
+  { name: 'farmdoc daily', url: 'https://farmdocdaily.illinois.edu/feed' },
+]
+// 해외 시장 아래에 거는 국제 기관 바로가기
+export const WORLD_LINKS = [
+  { name: '국제낙농연맹(IDF)', url: 'https://fil-idf.org/' },
+  { name: 'GDT 유제품 경매', url: 'https://www.globaldairytrade.info/en/product-results/' },
+  { name: 'FAO 식품가격지수', url: 'https://www.fao.org/worldfoodsituation/foodpricesindex/en/' },
+]
+
 export const VIDEO_KEEP = 100 // 채널마다 모아 둘 영상 수
 export const VIDEO_PAGE_SIZE = 6 // 한 번에 사진으로 보여 줄 영상 수
 export const NEWS_KEEP_DAYS = 60

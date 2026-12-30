@@ -4,8 +4,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { NEWS_KEEP_DAYS, NEWS_SOURCES, VIDEO_KEEP, YOUTUBE_CHANNELS } from '../src/config/media.js'
-import { koreanDate, mergeNews, parseFeed } from '../src/config/news.js'
+import { MARKET_KEYS, MARKET_URLS, indicator, monthsBefore, parseFao, parseFred, parseFx, toWonPerKg } from '../src/config/market.js'
+import { NEWS_KEEP_DAYS, NEWS_SOURCES, OVERSEAS_SOURCES, VIDEO_KEEP, YOUTUBE_CHANNELS } from '../src/config/media.js'
+import { koreanDate, mergeNews, parseFeed, parseOverseas } from '../src/config/news.js'
 import { mergeVideos, parseVideos, videoFeedUrl } from '../src/config/videos.js'
 
 const dir = process.env.DATA_DIR || fileURLToPath(new URL('../public/data', import.meta.url))
@@ -22,10 +23,13 @@ async function load(name, empty) {
 }
 const save = (name, data) => writeFile(join(dir, name), `${JSON.stringify(data, null, 2)}\n`)
 
-async function getXml(url, format) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(12000) })
+async function getText(url) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(20000) })
   if (!res.ok) throw new Error(`응답 ${res.status}`)
-  const xml = await res.text()
+  return res.text()
+}
+async function getXml(url, format) {
+  const xml = await getText(url)
   if (!format.test(xml)) throw new Error('목록 형식이 아님')
   return xml
 }
@@ -43,11 +47,21 @@ async function collect(sources, job) {
   })
 }
 
-const [news, videos, oldNews, oldVideos] = await Promise.all([
-  collect(NEWS_SOURCES, async ({ name, url }) => parseFeed(await getXml(url, /<rss|<rdf/i), name)),
+const RSS = /<rss|<rdf/i
+const from = monthsBefore(today, 15)
+const PARSE = { fx: parseFx, corn: parseFred, soymeal: parseFred, dairy: parseFao }
+const [news, videos, overseas, market, oldNews, oldVideos, oldMarket] = await Promise.all([
+  collect(NEWS_SOURCES, async ({ name, url }) => parseFeed(await getXml(url, RSS), name)),
   collect(YOUTUBE_CHANNELS, async ({ id }) => parseVideos(await getXml(videoFeedUrl(id), /<feed/i), VIDEO_KEEP)),
+  collect(OVERSEAS_SOURCES, async ({ name, url }) => parseOverseas(await getXml(url, RSS), name)),
+  collect(MARKET_KEYS.map((key) => ({ name: key, key })), async ({ key }) => {
+    const points = PARSE[key](await getText(MARKET_URLS[key](from)))
+    if (points.length === 0) throw new Error('값이 없음')
+    return points
+  }),
   load('news.json', { updated: null, items: [] }),
   load('videos.json', { items: [] }),
+  load('market.json', { items: [] }),
 ])
 
 if (news.length > 0) {
@@ -66,6 +80,19 @@ const videoItems = YOUTUBE_CHANNELS.flatMap(({ id }) => {
 })
 await save('videos.json', { items: videoItems })
 console.log(`영상 ${videoItems.length}개`)
+
+if (overseas.length > 0) await save('overseas.json', { updated: today, items: overseas.flatMap(([, list]) => list) })
+
+// 못 받은 지표는 전에 받은 값을 날짜와 함께 그대로 둔다
+const points = Object.fromEntries(market.map(([i, list]) => [MARKET_KEYS[i], list]))
+const marketItems = MARKET_KEYS.flatMap((key) => {
+  const old = oldMarket.items.find((m) => m.key === key)
+  const grain = key === 'corn' || key === 'soymeal'
+  const list = grain ? points[key] && points.fx && toWonPerKg(points[key], points.fx) : points[key]
+  return (list && indicator(key, list)) ?? old ?? []
+})
+await save('market.json', { updated: today, items: marketItems })
+console.log(`지표 ${marketItems.length}개`)
 
 // 전부 실패하면 자동 갱신이 실패로 표시되게 한다. 사이트를 켜거나 만드는 일은 막지 않는다.
 if (process.env.DATA_DIR && (news.length === 0 || videos.length === 0)) process.exitCode = 1
