@@ -13,3 +13,12 @@ export function parseVideos(xml, keep) {
     })
     .slice(0, keep)
 }
+
+// 새로 받은 목록에 전에 모은 영상을 이어 붙인다. 유튜브는 최근 것만 주므로 지난 영상은 모아 둔 것을 쓴다.
+// 새 목록이 다루는 기간인데 거기에 없는 영상은 지워진 것으로 보고 뺀다.
+export function mergeVideos(fresh, old, keep) {
+  if (fresh.length === 0) return old
+  const ids = new Set(fresh.map((v) => v.id))
+  const oldest = fresh.reduce((min, v) => (v.date < min ? v.date : min), fresh[0].date)
+  return [...fresh, ...old.filter((v) => !ids.has(v.id) && v.date < oldest)].slice(0, keep)
+}

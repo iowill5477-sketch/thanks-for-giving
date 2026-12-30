@@ -4,9 +4,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { NEWS_KEEP_DAYS, NEWS_SOURCES, VIDEO_COUNT, YOUTUBE_CHANNELS } from '../src/config/media.js'
+import { NEWS_KEEP_DAYS, NEWS_SOURCES, VIDEO_KEEP, YOUTUBE_CHANNELS } from '../src/config/media.js'
 import { koreanDate, mergeNews, parseFeed } from '../src/config/news.js'
-import { parseVideos, videoFeedUrl } from '../src/config/videos.js'
+import { mergeVideos, parseVideos, videoFeedUrl } from '../src/config/videos.js'
 
 const dir = process.env.DATA_DIR || fileURLToPath(new URL('../public/data', import.meta.url))
 const today = koreanDate(new Date().toISOString())
@@ -45,9 +45,9 @@ async function collect(sources, job) {
 
 const [news, videos, oldNews, oldVideos] = await Promise.all([
   collect(NEWS_SOURCES, async ({ name, url }) => parseFeed(await getXml(url, /<rss|<rdf/i), name)),
-  collect(YOUTUBE_CHANNELS, async ({ id }) => parseVideos(await getXml(videoFeedUrl(id), /<feed/i), VIDEO_COUNT)),
+  collect(YOUTUBE_CHANNELS, async ({ id }) => parseVideos(await getXml(videoFeedUrl(id), /<feed/i), VIDEO_KEEP)),
   load('news.json', { updated: null, items: [] }),
-  load('videos.json', {}),
+  load('videos.json', { items: [] }),
 ])
 
 if (news.length > 0) {
@@ -59,9 +59,13 @@ if (news.length > 0) {
   console.warn('기사를 하나도 못 받아서 전에 모은 것을 그대로 씁니다.')
 }
 
-const merged = { ...oldVideos }
-for (const [i, list] of videos) if (list.length > 0) merged[YOUTUBE_CHANNELS[i].id] = list
-await save('videos.json', merged)
+const freshVideos = Object.fromEntries(videos.map(([i, list]) => [YOUTUBE_CHANNELS[i].id, list]))
+const videoItems = YOUTUBE_CHANNELS.flatMap(({ id }) => {
+  const old = (oldVideos.items ?? []).filter((v) => v.channel === id)
+  return mergeVideos((freshVideos[id] ?? []).map((v) => ({ ...v, channel: id })), old, VIDEO_KEEP)
+})
+await save('videos.json', { items: videoItems })
+console.log(`영상 ${videoItems.length}개`)
 
 // 전부 실패하면 자동 갱신이 실패로 표시되게 한다. 사이트를 켜거나 만드는 일은 막지 않는다.
 if (process.env.DATA_DIR && (news.length === 0 || videos.length === 0)) process.exitCode = 1
