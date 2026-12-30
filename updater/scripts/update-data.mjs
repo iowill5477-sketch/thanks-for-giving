@@ -4,7 +4,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { MARKET_KEYS, MARKET_URLS, indicator, monthsBefore, parseFao, parseFred, parseFx, toWonPerKg } from '../src/config/market.js'
+import {
+  DISEASE_DAYS, DISEASE_URLS, daysBefore, groupCases, mergeFmd, parseFmdData, parseFmdRelease, parseKahis,
+} from '../src/config/disease.js'
+import { HISTORY_MONTHS, MARKET_KEYS, MARKET_URLS, monthsBefore, pack, parseFao, parseFred, parseFx, toWonPerKg } from '../src/config/market.js'
 import { NEWS_KEEP_DAYS, NEWS_SOURCES, OVERSEAS_SOURCES, VIDEO_KEEP, YOUTUBE_CHANNELS } from '../src/config/media.js'
 import { koreanDate, mergeNews, parseFeed, parseOverseas } from '../src/config/news.js'
 import { mergeVideos, parseVideos, videoFeedUrl } from '../src/config/videos.js'
@@ -23,10 +26,10 @@ async function load(name, empty) {
 }
 const save = (name, data) => writeFile(join(dir, name), `${JSON.stringify(data, null, 2)}\n`)
 
-async function getText(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(20000) })
+async function getText(url, options, encoding = 'utf-8') {
+  const res = await fetch(url, { signal: AbortSignal.timeout(20000), ...options })
   if (!res.ok) throw new Error(`응답 ${res.status}`)
-  return res.text()
+  return new TextDecoder(encoding).decode(await res.arrayBuffer())
 }
 async function getXml(url, format) {
   const xml = await getText(url)
@@ -47,10 +50,39 @@ async function collect(sources, job) {
   })
 }
 
+// 소 전염병 목록은 10건씩 나뉘어 있어 차례로 받는다
+async function getCattle() {
+  const page = async (n) => {
+    const body = new URLSearchParams({
+      pageIndex: String(n), turmGubun: '01', occrFromDt: daysBefore(today, DISEASE_DAYS), occrToDt: today,
+      dissCl: '', ctprvn: '', signgu: '', lstkspCl: '4120', legalIctsdGradSe: '', // 4120은 소
+    })
+    return parseKahis(await getText(DISEASE_URLS.kahis, { method: 'POST', body }))
+  }
+  const first = await page(1)
+  if (first.total === null || (first.total > 0 && first.rows.length === 0)) throw new Error('목록 형식이 아님')
+  const rows = [...first.rows]
+  for (let n = 2; n <= Math.min(first.pages, 60); n++) rows.push(...(await page(n)).rows)
+  return rows
+}
+async function getFmd() {
+  const [data, board] = await Promise.all([
+    getText(DISEASE_URLS.fmdData, {}, 'euc-kr').then(parseFmdData),
+    getText(DISEASE_URLS.fmdBoard),
+  ])
+  if (data.length === 0) throw new Error('목록 형식이 아님')
+  const links = [...new Set([...board.matchAll(/href="(\/bbs\/FMD-AI2\/395\/\d+\/artclView\.do)/g)].map((m) => m[1]))].slice(0, 5)
+  for (const link of links) {
+    const release = parseFmdRelease(await getText(new URL(link, DISEASE_URLS.fmdBoard)))
+    if (release) return mergeFmd(data, release)
+  }
+  return data
+}
+
 const RSS = /<rss|<rdf/i
-const from = monthsBefore(today, 15)
+const from = monthsBefore(today, HISTORY_MONTHS)
 const PARSE = { fx: parseFx, corn: parseFred, soymeal: parseFred, dairy: parseFao }
-const [news, videos, overseas, market, oldNews, oldVideos, oldMarket] = await Promise.all([
+const [news, videos, overseas, market, disease, oldNews, oldVideos, oldHistory, oldDisease] = await Promise.all([
   collect(NEWS_SOURCES, async ({ name, url }) => parseFeed(await getXml(url, RSS), name)),
   collect(YOUTUBE_CHANNELS, async ({ id }) => parseVideos(await getXml(videoFeedUrl(id), /<feed/i), VIDEO_KEEP)),
   collect(OVERSEAS_SOURCES, async ({ name, url }) => parseOverseas(await getXml(url, RSS), name)),
@@ -59,9 +91,11 @@ const [news, videos, overseas, market, oldNews, oldVideos, oldMarket] = await Pr
     if (points.length === 0) throw new Error('값이 없음')
     return points
   }),
+  collect([{ name: '소 전염병', key: 'cattle', get: getCattle }, { name: '구제역', key: 'fmd', get: getFmd }], ({ get }) => get()),
   load('news.json', { updated: null, items: [] }),
   load('videos.json', { items: [] }),
-  load('market.json', { items: [] }),
+  load('history.json', { items: [] }),
+  load('disease.json', { parts: {} }),
 ])
 
 if (news.length > 0) {
@@ -85,14 +119,19 @@ if (overseas.length > 0) await save('overseas.json', { updated: today, items: ov
 
 // 못 받은 지표는 전에 받은 값을 날짜와 함께 그대로 둔다
 const points = Object.fromEntries(market.map(([i, list]) => [MARKET_KEYS[i], list]))
-const marketItems = MARKET_KEYS.flatMap((key) => {
-  const old = oldMarket.items.find((m) => m.key === key)
+const history = MARKET_KEYS.flatMap((key) => {
   const grain = key === 'corn' || key === 'soymeal'
   const list = grain ? points[key] && points.fx && toWonPerKg(points[key], points.fx) : points[key]
-  return (list && indicator(key, list)) ?? old ?? []
+  return list?.length ? { key, points: pack(list) } : oldHistory.items.find((m) => m.key === key) ?? []
 })
-await save('market.json', { updated: today, items: marketItems })
-console.log(`지표 ${marketItems.length}개`)
+await writeFile(join(dir, 'history.json'), JSON.stringify({ updated: today, items: history }))
+console.log(`지표 ${history.length}개`)
+
+// 못 받은 쪽은 전에 받은 것을 그 날짜와 함께 그대로 둔다
+const parts = { ...oldDisease.parts }
+for (const [i, rows] of disease) parts[['cattle', 'fmd'][i]] = { updated: today, items: groupCases(rows, today) }
+await save('disease.json', { parts })
+console.log(`발생 지역 ${Object.values(parts).reduce((sum, p) => sum + p.items.length, 0)}곳`)
 
 // 전부 실패하면 자동 갱신이 실패로 표시되게 한다. 사이트를 켜거나 만드는 일은 막지 않는다.
 if (process.env.DATA_DIR && (news.length === 0 || videos.length === 0)) process.exitCode = 1

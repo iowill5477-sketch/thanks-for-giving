@@ -35,18 +35,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data
           git diff --cached --quiet || { git commit -m "영상·소식 갱신"; git push; }
-      - name: 추세 카드 그림 만들기
-        id: card
-        continue-on-error: true
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk
-          node updater/scripts/make-card.mjs site/data
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
       - name: 못 받았으면 실패로 알리기
-        if: steps.update.outcome == 'failure' || steps.card.outcome == 'failure'
+        if: steps.update.outcome == 'failure'
         run: exit 1

@@ -46,38 +46,57 @@ export function monthsBefore(date, n) {
   return new Date(Date.UTC(y, m - 1 - n, Math.min(d, last))).toISOString().slice(0, 10)
 }
 
+export const HISTORY_MONTHS = 122
 const INFO = {
-  fx: { name: '원/달러 환율', unit: '원', digits: 0, daily: true, source: '유럽중앙은행' },
-  corn: { name: '옥수수 국제값', unit: '원/kg', digits: 0, source: 'IMF·FRED' },
-  soymeal: { name: '대두박 국제값', unit: '원/kg', digits: 0, source: 'IMF·FRED' },
-  dairy: { name: '세계 유제품 가격지수', unit: '', digits: 1, source: 'FAO' },
+  fx: { name: '원/달러 환율', short: '환율', unit: '원', digits: 0, daily: true, source: '유럽중앙은행' },
+  corn: { name: '옥수수 국제값', short: '옥수수', unit: '원/kg', digits: 0, source: 'IMF·FRED' },
+  soymeal: { name: '대두박 국제값', short: '대두박', unit: '원/kg', digits: 0, source: 'IMF·FRED' },
+  dairy: { name: '세계 유제품 가격지수', short: '유제품', unit: '', digits: 1, source: 'FAO' },
 }
 export const MARKET_KEYS = Object.keys(INFO)
+export const infoOf = (key) => INFO[key]
 
-// 가장 최근 값과 한 달 전·1년 전 대비(%), 작은 그림에 쓸 최근 13개월 값
-export function indicator(key, points) {
-  const last = points.at(-1)
-  if (!last) return null
-  const at = (n) => {
-    const day = monthsBefore(last.date, n)
-    const p = points.findLast((x) => x.date <= day)
-    // 자료가 비어 있으면 엉뚱한 달과 비교하지 않는다
-    return p && p.date >= monthsBefore(day, 1) ? p.value : null
-  }
-  const pct = (n) => (at(n) === null ? null : Math.round((last.value / at(n) - 1) * 1000) / 10)
-  return {
-    key,
-    ...INFO[key],
-    value: last.value,
-    date: last.date,
-    month: pct(1),
-    year: pct(12),
-    series: Array.from({ length: 13 }, (_, i) => at(12 - i)).filter((v) => v !== null),
-  }
+// 저장은 [날짜, 값] 짝으로 짧게 한다
+export const pack = (points) => points.map((p) => [p.date, Math.round(p.value * 10) / 10])
+export const unpack = (pairs) => (pairs ?? []).map(([date, value]) => ({ date, value }))
+
+// months 0은 1주일. 월평균 자료는 점이 3개보다 적은 기간을 고를 수 없다.
+export const PERIODS = [
+  { label: '1주', months: 0 }, { label: '1개월', months: 1 }, { label: '3개월', months: 3 }, { label: '6개월', months: 6 },
+  { label: '1년', months: 12 }, { label: '5년', months: 60 }, { label: '10년', months: 120 },
+]
+export const canUse = (key, period) => INFO[key].daily || period.months >= 3
+
+const startOf = (date, months) =>
+  months ? monthsBefore(date, months) : new Date(Date.parse(date) - 7 * 86400000).toISOString().slice(0, 10)
+
+// 끝나는 자리(end)에서 기간만큼 앞을 자른다
+export function windowOf(points, months, end = points.length - 1) {
+  if (points.length === 0) return []
+  const from = startOf(points[end].date, months)
+  return points.slice(0, end + 1).filter((p) => p.date >= from)
+}
+// 기간을 온전히 채울 수 있는 가장 이른 끝자리
+export function firstEnd(points, months) {
+  const i = points.findIndex((p) => startOf(p.date, months) >= points[0].date)
+  return i < 0 ? points.length - 1 : i
 }
 
-export const formatValue = ({ value, digits }) =>
+export const change = (points) =>
+  points.length < 2 ? null : Math.round((points.at(-1).value / points[0].value - 1) * 1000) / 10
+
+// 세로축 눈금: 1·2·5 단위로 떨어지는 값 3~5개
+export function ticks(min, max) {
+  const span = max - min || Math.abs(max) * 0.02 || 1
+  const base = 10 ** Math.floor(Math.log10(span / 3))
+  const step = [1, 2, 5, 10].map((n) => n * base).find((s) => span / s <= 4)
+  const from = Math.floor(min / step)
+  const to = Math.max(Math.ceil(max / step), from + 1)
+  return Array.from({ length: to - from + 1 }, (_, i) => Number(((from + i) * step).toPrecision(12)))
+}
+
+export const formatValue = (value, digits) =>
   value.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits })
 export const formatPct = (n) => (n === null ? '자료 없음' : n === 0 ? '그대로' : `${n > 0 ? '▲' : '▼'} ${Math.abs(n).toFixed(1)}%`)
-export const formatWhen = ({ date, daily }) =>
-  daily ? `${Number(date.slice(5, 7))}월 ${Number(date.slice(8))}일` : `${Number(date.slice(5, 7))}월 평균`
+export const formatDate = (date, daily) =>
+  `${date.slice(0, 4)}년 ${Number(date.slice(5, 7))}월 ${daily ? `${Number(date.slice(8))}일` : '평균'}`

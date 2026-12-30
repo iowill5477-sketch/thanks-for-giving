@@ -1,5 +1,7 @@
 // 기사 목록을 읽고 고르는 규칙. 화면에는 제목·신문사·날짜·원문 링크만 쓴다.
 
+import { NATION, regionOfTitle } from './disease.js'
+
 export const NEWS_CATEGORIES = ['질병·방역', '사료', '원유·쿼터', '정책·시장']
 
 const DAIRY = /낙농|젖소|착유|우유|우윳값|집유|유가공|유업체|유제품|치즈/
@@ -80,19 +82,6 @@ export function mergeNews(fresh, old, today, keepDays) {
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
-// 카드에 보여 줄 말. 앞쪽 기사 제목에 많이 나온 순서로 고른다.
-const KEYWORDS = [
-  '구제역', '럼피스킨', '백신', '유방염', '브루셀라', '결핵', '방역', '배합사료', '조사료', '곡물', '환율', '사료가격',
-  '원유', '쿼터', '음용유', '가공유', '차등가격', '우윳값', '서울우유', '낙농진흥회', '유제품', '치즈', '식물성 음료', '수입', '관세', '직불금', '예산',
-]
-export function keywordsOf(items, max = 3) {
-  return KEYWORDS.map((word) => [word, items.filter((n) => n.title.includes(word)).length])
-    .filter(([, count]) => count > 0)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, max)
-    .map(([word]) => word)
-}
-
 // 같은 질병 기사는 가장 새 기사 하나로 묶는다. 최신순으로 받은 목록의 순서를 지킨다.
 export function groupStories(items) {
   const groups = []
@@ -111,7 +100,9 @@ export function newsByCategory(items, picked) {
   const all = [
     ...picked.map((n) => ({ ...n, picked: true })),
     ...items.filter((n) => !links.has(n.link)).map((n) => ({ ...n, category: categorize(n.title) })),
-  ].sort((a, b) => b.date.localeCompare(a.date))
+  ]
+    .map((n) => ({ ...n, region: n.region ?? ((n.category === '질병·방역' && regionOfTitle(n.title)) || NATION) }))
+    .sort((a, b) => b.date.localeCompare(a.date))
   return Object.fromEntries(NEWS_CATEGORIES.map((c) => [c, all.filter((n) => n.category === c)]))
 }
 

@@ -1,23 +1,147 @@
 {
   "date": "2026-12-30",
-  "headline": "세계 우유는 넉넉, 유제품 경매값은 내림세",
-  "points": [
-    { "label": "해외", "text": "국제 유제품 경매(GDT) 값이 12월 15일 3.0% 내려 두 번 연속 떨어졌습니다.", "source": "eDairy News", "date": "2026-12-27", "link": "https://en.edairynews.com/global-dairy-prices-drop-3-at-gdt-event-418-ending-2026-softer" },
-    { "label": "원유", "text": "1월부터 음용유 물량이 2만6천 톤 줄고, 가공유 물량이 그만큼 늘어납니다.", "source": "라이브뉴스", "date": "2026-10-01", "link": "https://www.livesnews.com/news/article.html?no=64646" },
-    { "label": "사료", "text": "환율은 7월보다 230원 넘게 내렸지만, 사료값 인하는 아직 불투명합니다.", "source": "축산경제신문", "date": "2026-12-18", "link": "https://www.chukkyung.co.kr/news/articleView.html?idxno=84310" },
-    { "label": "방역", "text": "구제역이 전남까지 번졌습니다. 농장 출입과 소독을 다시 챙길 때입니다.", "source": "축산신문", "date": "2026-12-30", "link": "https://www.chuksannews.co.kr/news/article.html?no=275413" }
-  ],
   "overseas": [
-    { "title": "미국 11월 우유 생산 2.5% 늘어", "note": "미국 젖소가 1년 새 19만6천 마리 늘어 975만5천 마리가 됐습니다. 마리당 생산량도 조금 늘었습니다.", "view": "미국 우유가 계속 늘면 치즈·버터 국제값을 누르는 힘이 됩니다.", "source": "eDairy News", "date": "2026-12-29", "link": "https://en.edairynews.com/larger-u-s-dairy-herd-lifts-november-milk-production-up-2-5/" },
-    { "title": "영국 낙농가 1년 새 280곳 줄어, 생산도 3% 감소 전망", "note": "남은 낙농가는 6,730곳입니다. 비료·사료·연료값이 오르고 우유값은 내려 버티기 어려워졌습니다.", "view": "생산비는 오르고 우유값은 눌리는 어려움은 해외도 비슷합니다.", "source": "eDairy News", "date": "2026-12-29", "link": "https://en.edairynews.com/british-milk-production-set-to-drop-400m-litres-as-280-farmers-exit/" },
-    { "title": "캐나다 온타리오 쿼터, 사려는 물량의 0.1%도 안 나와", "note": "12월 거래에서 2만5,453kg을 사겠다고 했지만 나온 것은 18.72kg이었습니다. 값은 1kg에 2만4천 캐나다달러로 묶여 있습니다.", "view": "쿼터값에 상한을 두면 팔려는 사람이 줄어 구하기 어려워질 수 있습니다.", "source": "eDairy News", "date": "2026-12-29", "link": "https://en.edairynews.com/ontario-dairy-quota-exchange-issues-18-72-kg-amid-25453-kg-demand/" },
-    { "title": "네덜란드 목장, 깔짚에서 드문 유방염균 퍼져", "note": "체세포수가 갑자기 올라 검사했더니 세라티아균이 나왔습니다. 균은 쓰던 깔짚에서만 많이 나왔습니다.", "view": "체세포가 갑자기 오르면 착유기뿐 아니라 깔짚도 의심해 볼 만합니다.", "source": "Dairy Global", "date": "2026-12-29", "link": "https://www.foodagribusiness.world/dairy/dairy-bedding-linked-to-outbreak-of-rare-mastitis-causing-bacterium" },
-    { "title": "국제 유제품 경매 3.0% 하락, 두 번 연속 내려", "note": "평균값이 톤당 3,902달러입니다. 탈지분유 4.3%, 전지분유 3.3%, 버터 2.6% 내렸습니다.", "view": "수입 분유·버터가 싸지면 국산 가공용 원유와 값 차이가 커질 수 있습니다.", "source": "eDairy News", "date": "2026-12-27", "link": "https://en.edairynews.com/global-dairy-prices-drop-3-at-gdt-event-418-ending-2026-softer" },
-    { "title": "유럽, 중국의 유제품 관세를 세계무역기구에 제소", "note": "중국이 2월부터 유럽산 치즈·크림에 7.4%와 11.7%의 관세를 매기고 있습니다.", "view": "중국 길이 막힌 유럽 유제품이 다른 나라로 향할 수 있어 지켜볼 일입니다.", "source": "DairyReporter", "date": "2026-12-23", "link": "https://www.dairyreporter.com/Article/2026/12/23/eu-takes-china-to-world-trade-organization-over-dairy-tariffs/" },
-    { "title": "2027년 세계 우유 생산, 늘어나는 속도 느려질 듯", "note": "라보은행은 유럽 생산이 연초에 줄고, 미국·뉴질랜드·중국은 늘어날 것으로 봤습니다.", "view": "공급이 넘치던 흐름이 조금 풀릴 수 있다는 전망입니다.", "source": "DairyReporter", "date": "2026-12-17", "link": "https://www.dairyreporter.com/Article/2026/12/17/global-milk-production-growth-set-to-slow-unevenly-in-2027/" }
+    {
+      "title": "미국 11월 우유 생산 2.5% 늘어",
+      "note": "미국 젖소가 1년 새 19만6천 마리 늘어 975만5천 마리가 됐습니다. 마리당 생산량도 조금 늘었습니다.",
+      "view": "미국 우유가 계속 늘면 치즈·버터 국제값을 누르는 힘이 됩니다.",
+      "source": "eDairy News",
+      "date": "2026-12-29",
+      "link": "https://en.edairynews.com/larger-u-s-dairy-herd-lifts-november-milk-production-up-2-5/"
+    },
+    {
+      "title": "영국 낙농가 1년 새 280곳 줄어, 생산도 3% 감소 전망",
+      "note": "남은 낙농가는 6,730곳입니다. 비료·사료·연료값이 오르고 우유값은 내려 버티기 어려워졌습니다.",
+      "view": "생산비는 오르고 우유값은 눌리는 어려움은 해외도 비슷합니다.",
+      "source": "eDairy News",
+      "date": "2026-12-29",
+      "link": "https://en.edairynews.com/british-milk-production-set-to-drop-400m-litres-as-280-farmers-exit/"
+    },
+    {
+      "title": "캐나다 온타리오 쿼터, 사려는 물량의 0.1%도 안 나와",
+      "note": "12월 거래에서 2만5,453kg을 사겠다고 했지만 나온 것은 18.72kg이었습니다. 값은 1kg에 2만4천 캐나다달러로 묶여 있습니다.",
+      "view": "쿼터값에 상한을 두면 팔려는 사람이 줄어 구하기 어려워질 수 있습니다.",
+      "source": "eDairy News",
+      "date": "2026-12-29",
+      "link": "https://en.edairynews.com/ontario-dairy-quota-exchange-issues-18-72-kg-amid-25453-kg-demand/"
+    },
+    {
+      "title": "네덜란드 목장, 깔짚에서 드문 유방염균 퍼져",
+      "note": "체세포수가 갑자기 올라 검사했더니 세라티아균이 나왔습니다. 균은 쓰던 깔짚에서만 많이 나왔습니다.",
+      "view": "체세포가 갑자기 오르면 착유기뿐 아니라 깔짚도 의심해 볼 만합니다.",
+      "source": "Dairy Global",
+      "date": "2026-12-29",
+      "link": "https://www.foodagribusiness.world/dairy/dairy-bedding-linked-to-outbreak-of-rare-mastitis-causing-bacterium"
+    },
+    {
+      "title": "국제 유제품 경매 3.0% 하락, 두 번 연속 내려",
+      "note": "평균값이 톤당 3,902달러입니다. 탈지분유 4.3%, 전지분유 3.3%, 버터 2.6% 내렸습니다.",
+      "view": "수입 분유·버터가 싸지면 국산 가공용 원유와 값 차이가 커질 수 있습니다.",
+      "source": "eDairy News",
+      "date": "2026-12-27",
+      "link": "https://en.edairynews.com/global-dairy-prices-drop-3-at-gdt-event-418-ending-2026-softer"
+    },
+    {
+      "title": "유럽, 중국의 유제품 관세를 세계무역기구에 제소",
+      "note": "중국이 2월부터 유럽산 치즈·크림에 7.4%와 11.7%의 관세를 매기고 있습니다.",
+      "view": "중국 길이 막힌 유럽 유제품이 다른 나라로 향할 수 있어 지켜볼 일입니다.",
+      "source": "DairyReporter",
+      "date": "2026-12-23",
+      "link": "https://www.dairyreporter.com/Article/2026/12/23/eu-takes-china-to-world-trade-organization-over-dairy-tariffs/"
+    },
+    {
+      "title": "2027년 세계 우유 생산, 늘어나는 속도 느려질 듯",
+      "note": "라보은행은 유럽 생산이 연초에 줄고, 미국·뉴질랜드·중국은 늘어날 것으로 봤습니다.",
+      "view": "공급이 넘치던 흐름이 조금 풀릴 수 있다는 전망입니다.",
+      "source": "DairyReporter",
+      "date": "2026-12-17",
+      "link": "https://www.dairyreporter.com/Article/2026/12/17/global-milk-production-growth-set-to-slow-unevenly-in-2027/"
+    }
   ],
   "korean": [
-    { "category": "원유·쿼터", "title": "낙농진흥회, 음용유 2.6만톤 줄이고 가공유 확대", "source": "라이브뉴스", "date": "2026-10-01", "link": "https://www.livesnews.com/news/article.html?no=64646" },
-    { "category": "사료", "title": "환율 230원 내려도… 사료가격 인하 불투명", "source": "축산경제신문", "date": "2026-12-18", "link": "https://www.chukkyung.co.kr/news/articleView.html?idxno=84310" }
+    {
+      "category": "질병·방역",
+      "title": "구제역 전남까지 확산…한우농가 긴장 고조",
+      "note": "12월 22일 강진의 한우농장에서 양성 소 1마리가 나왔습니다. 강진 위기경보는 ‘심각’이 됐고, 강진·장흥·해남·영암의 가축시장이 잠시 문을 닫았습니다.",
+      "region": "전남",
+      "source": "축산신문",
+      "date": "2026-12-30",
+      "link": "https://www.chuksannews.co.kr/news/article.html?no=275413"
+    },
+    {
+      "category": "질병·방역",
+      "title": "럼피스킨 600건 돌파…방역체계 재정비 시급",
+      "note": "올해 럼피스킨이 12월 21일까지 606건 나왔습니다. 지난해에는 한 건도 없었습니다. 한우농가는 백신 지원과 출하 지연 피해 대책을 요구합니다.",
+      "region": "전국",
+      "source": "축산신문",
+      "date": "2026-12-30",
+      "link": "https://www.chuksannews.co.kr/news/article.html?no=275414"
+    },
+    {
+      "category": "질병·방역",
+      "title": "청주·충주서 구제역 추가 발생…방역관리 강화",
+      "note": "12월 25일 방역지역 농장 5곳(돼지 1, 염소 4)에서 양성 가축 151마리가 확인됐습니다. 올해 구제역은 모두 32건이 됐습니다.",
+      "region": "충북",
+      "source": "축산신문",
+      "date": "2026-12-28",
+      "link": "https://www.chuksannews.co.kr/news/article.html?no=275371"
+    },
+    {
+      "category": "질병·방역",
+      "title": "중앙백신연구소, 럼피스킨 백신 국내최초 품목허가 획득",
+      "note": "럼피스킨 백신이 국내에서 처음으로 품목허가를 받았습니다. 2027년에 나올 예정입니다. 모기 같은 흡혈곤충이 늘기 전에 접종을 챙길 필요가 있습니다.",
+      "region": "전국",
+      "source": "축산신문",
+      "date": "2026-12-25",
+      "link": "https://www.chuksannews.co.kr/news/article.html?no=275368"
+    },
+    {
+      "category": "사료",
+      "title": "환율 230원 내려도… 사료가격 인하 불투명",
+      "note": "환율은 7월보다 230원 넘게 내렸지만, 업계는 내년 초 들여올 옥수수·대두박의 계약값이 높아 당장 내리기 어렵다고 합니다.",
+      "source": "축산경제신문",
+      "date": "2026-12-18",
+      "link": "https://www.chukkyung.co.kr/news/articleView.html?idxno=84310"
+    },
+    {
+      "category": "사료",
+      "title": "국제 곡물값 급등락 반복 전쟁·작황·강달러가 변수",
+      "note": "곡물값이 7~8월에 올해 최고로 올랐다가, 미국 수확과 남미 풍작 전망으로 연말에는 올해 최저까지 내려왔습니다.",
+      "source": "축산경제신문",
+      "date": "2026-12-24",
+      "link": "https://www.chukkyung.co.kr/news/articleView.html?idxno=84454"
+    },
+    {
+      "category": "원유·쿼터",
+      "title": "낙농진흥회, 음용유 2.6만톤 줄이고 가공유 확대",
+      "note": "2027~2028년 음용유 물량이 191만 5천 톤으로 2만 6천 톤 줄고, 가공유는 13만 5천 톤으로 그만큼 늘어납니다. 올해 원유 기본가격 협상은 없었습니다.",
+      "source": "라이브뉴스",
+      "date": "2026-10-01",
+      "link": "https://www.livesnews.com/news/article.html?no=64646"
+    },
+    {
+      "category": "정책·시장",
+      "title": "미국, 유제품 가공비용 의무조사…국내도 투명성 높여야",
+      "note": "미국 농무부가 유가공업체의 제조비용을 의무로 조사하는 규정안을 냈습니다. 국내도 원가와 원유 사용량을 확인할 자료가 필요하다는 내용입니다.",
+      "source": "축산신문",
+      "date": "2026-12-30",
+      "link": "https://www.chuksannews.co.kr/news/article.html?no=275397"
+    },
+    {
+      "category": "정책·시장",
+      "title": "“더 강한 서울우유로 도약”…2027년도 사업계획 확정",
+      "note": "서울우유가 2027년 사업 규모를 약 2조 4천억 원으로 정했습니다. A2+우유 같은 핵심 제품을 키우고 목장 경쟁력을 높이겠다고 합니다.",
+      "source": "축산신문",
+      "date": "2026-12-30",
+      "link": "https://www.chuksannews.co.kr/news/article.html?no=275401"
+    },
+    {
+      "category": "정책·시장",
+      "title": "식물성 음료, 명칭 따라 우유 유사성 인식 차이 커",
+      "note": "‘오트밀크’라고 부르면 67.1%가 우유와 비슷하다고 느꼈지만, ‘귀리 음료’라고 하면 14.3%에 그쳤습니다.",
+      "source": "축산신문",
+      "date": "2026-12-30",
+      "link": "https://www.chuksannews.co.kr/news/article.html?no=275399"
+    }
   ]
 }

@@ -5,7 +5,7 @@ import { checkBrief } from '../src/config/brief.js'
 import { koreanDate } from '../src/config/news.js'
 
 const today = koreanDate(new Date().toISOString())
-const { problems, card, overseas, korean } = checkBrief(JSON.parse(await readFile(process.argv[2], 'utf8')), today)
+const { problems, overseas, korean } = checkBrief(JSON.parse(await readFile(process.argv[2], 'utf8')), today)
 problems.forEach((p) => console.log(`고칠 것 - ${p}`))
-console.log(`카드 ${card ? '있음' : '없음'}, 해외 ${overseas.length}건, 국내 ${korean.length}건`)
+console.log(`해외 ${overseas.length}건, 국내 ${korean.length}건`)
 if (problems.length > 0) process.exitCode = 1
