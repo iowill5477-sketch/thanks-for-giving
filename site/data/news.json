@@ -27,14 +27,28 @@
       "link": "https://www.chuksannews.co.kr/news/article.html?no=275401",
       "date": "2026-12-30",
       "source": "축산신문",
-      "category": "낙농 소식"
+      "category": "정책·시장"
     },
     {
       "title": "식물성 음료, 명칭 따라 우유 유사성 인식 차이 커",
       "link": "https://www.chuksannews.co.kr/news/article.html?no=275399",
       "date": "2026-12-30",
       "source": "축산신문",
-      "category": "낙농 소식"
+      "category": "정책·시장"
+    },
+    {
+      "title": "미국, 유제품 가공비용 의무조사…국내도 투명성 높여야",
+      "link": "https://www.chuksannews.co.kr/news/article.html?no=275397",
+      "date": "2026-12-30",
+      "source": "축산신문",
+      "category": "정책·시장"
+    },
+    {
+      "title": "목장형 자연치즈 61점 품질 분석…농가 맞춤형 기술 지원",
+      "link": "https://www.chuksannews.co.kr/news/article.html?no=275387",
+      "date": "2026-12-30",
+      "source": "축산신문",
+      "category": "정책·시장"
     },
     {
       "title": "충북, 구제역 발생농장 방역대에 추가 긴급접종..우제류 농장 간 이동 중지",
@@ -65,6 +79,20 @@
       "category": "질병·방역"
     },
     {
+      "title": "국제 곡물값 급등락 반복 전쟁·작황·강달러가 변수",
+      "link": "https://www.chukkyung.co.kr/news/articleView.html?idxno=84454",
+      "date": "2026-12-24",
+      "source": "축산경제신문",
+      "category": "사료"
+    },
+    {
+      "title": "강원도, 젖소 결핵병 음성농장 46호 인증",
+      "link": "http://www.ikpnews.net/news/articleView.html?idxno=72373",
+      "date": "2026-12-24",
+      "source": "한국농정신문",
+      "category": "질병·방역"
+    },
+    {
       "title": "서울우유, 대리점 자녀 17명 장학금 전달",
       "link": "https://www.chukkyung.co.kr/news/articleView.html?idxno=84462",
       "date": "2026-12-24",
@@ -77,13 +105,6 @@
       "date": "2026-12-24",
       "source": "한국농정신문",
       "category": "낙농 소식"
-    },
-    {
-      "title": "강원도, 젖소 결핵병 음성농장 46호 인증",
-      "link": "http://www.ikpnews.net/news/articleView.html?idxno=72373",
-      "date": "2026-12-24",
-      "source": "한국농정신문",
-      "category": "질병·방역"
     }
   ]
 }
