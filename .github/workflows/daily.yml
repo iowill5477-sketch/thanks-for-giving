@@ -1,0 +1,45 @@
+name: 매일 아침 영상·소식 갱신
+on:
+  schedule:
+    - cron: '47 20 * * *' # 한국 시간 새벽 5시 47분
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 새 영상과 기사 받기
+        id: update
+        continue-on-error: true
+        run: node updater/scripts/update-data.mjs
+        env:
+          DATA_DIR: site/data
+      - name: 바뀐 것 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || { git commit -m "영상·소식 갱신"; git push; }
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: 못 받았으면 실패로 알리기
+        if: steps.update.outcome == 'failure'
+        run: exit 1
