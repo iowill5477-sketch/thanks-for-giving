@@ -1,115 +1,292 @@
 {
-  "UCWi1N4aVyDSWaXKrbGB_ahg": [
+  "items": [
     {
       "id": "ct7uHeanVYg",
       "title": "젖소 둘이 눈사람을 만들면 생기는 일 ⛄🐄",
-      "date": "2026-12-30"
+      "date": "2026-12-30",
+      "channel": "UCWi1N4aVyDSWaXKrbGB_ahg"
     },
     {
       "id": "cQDswQY6Hu4",
       "title": "감으로만 소 키우는 줄 알았던 아버지의 수첩",
-      "date": "2026-12-30"
+      "date": "2026-12-30",
+      "channel": "UCWi1N4aVyDSWaXKrbGB_ahg"
     },
     {
       "id": "iDRTLAwOK_g",
       "title": "영하 10도 새벽 착유, 이걸로 버팁니다",
-      "date": "2026-10-19"
-    }
-  ],
-  "UCJpzMAy9hA5Ts-rdC6lmEVA": [
+      "date": "2026-10-19",
+      "channel": "UCWi1N4aVyDSWaXKrbGB_ahg"
+    },
     {
       "id": "ZZJNeBeGFm0",
       "title": "[낙농뉴스] 농·축협 추가이자 과세 검토, 농가 지원 줄어드나",
-      "date": "2026-12-30"
+      "date": "2026-12-30",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
     },
     {
       "id": "VgAswdTaz_o",
       "title": "[낙농뉴스] 대동 회생절차 신청… 농식품부, 농기계 A/S 대책 가동",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
     },
     {
       "id": "47cH2GlV2mI",
       "title": "[낙농뉴스] 우유자조금, 음주 전후 수분·영양 보충 중요성 강조",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
     },
     {
       "id": "CEAEheiIzqU",
       "title": "[낙농뉴스] 축평원, 해외 유제품 경매시장 등 축산물 온라인 거래 분석 보고서 발간",
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
     },
     {
       "id": "I-G2QOvq_2U",
       "title": "[낙농뉴스] 청주·충주 구제역 5곳 추가 확인…올해 총 32건",
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
     },
     {
       "id": "rcGzT_NebcM",
       "title": "[낙농뉴스] “한계를 넘어 도전하다” 선진, 2027 목표달성 전진대회 개최",
-      "date": "2026-12-25"
-    }
-  ],
-  "UCBhnOYsGd-W7ZpzOw5Qy2Fg": [
+      "date": "2026-12-25",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
+    {
+      "id": "9rgT0y2upgA",
+      "title": "[낙농뉴스] 겨울철 야적퇴비, 방수 덮개 필수… 축산환경관리원 낙동강 수계 정비 캠페인",
+      "date": "2026-12-24",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
+    {
+      "id": "ja-_Hau177U",
+      "title": "[속보] 전남광주 올해 첫 구제역… 강진 축산연구소 소 양성 확인",
+      "date": "2026-12-23",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
+    {
+      "id": "Rw01-4a8OqU",
+      "title": "[낙농뉴스] 서울우유 고객센터 대학생 자녀... 4년간 장학금 2억 원 이상 지원",
+      "date": "2026-12-23",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
+    {
+      "id": "Ys7vWgwjEy4",
+      "title": "[낙농뉴스] 저메탄 사료 감축 성과, 국가 통계에 반영될까…축산환경관리원 MRV 기술위원회 출범",
+      "date": "2026-12-22",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
+    {
+      "id": "KoZ27QuSDlE",
+      "title": "[낙농뉴스] 경기 용인 돼지농장 구제역 추가 확인… 양성 110마리, 올해 26건",
+      "date": "2026-12-21",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
+    {
+      "id": "S13mV2BsRGY",
+      "title": "[낙농뉴스] ‘국산 치즈도 맛있다’… 삼민목장 고다 치즈, 농식품부 장관상 수상",
+      "date": "2026-12-21",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
+    {
+      "id": "cWV-efn1OCk",
+      "title": "[속보] 충북 구제역 3년여 만에 재발… 청주·충주 위기단계 「심각」 상향",
+      "date": "2026-12-19",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
+    {
+      "id": "obgLI-N9DCU",
+      "title": "[낙농뉴스] 우유, 물보다 수분 보충 효과 뛰어나… 우유자조금, 해외 연구 결과 소개",
+      "date": "2026-12-18",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
+    {
+      "id": "KfWrsAFDewU",
+      "title": "[낙농뉴스] 깨끗한 축산농장 8,597호 일제 점검",
+      "date": "2026-12-17",
+      "channel": "UCJpzMAy9hA5Ts-rdC6lmEVA"
+    },
     {
       "id": "lIWIRrGtnS8",
       "title": "[낙농목장 환경개선 캠페인]매일 함께하는 낙농목장 퇴비부숙 작업",
-      "date": "2026-12-09"
+      "date": "2026-12-09",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
     },
     {
       "id": "JWYO3DIvny4",
       "title": "태영목장(경기 여주)",
-      "date": "2026-12-01"
+      "date": "2026-12-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
     },
     {
       "id": "Uw9-SKjv--A",
       "title": "[낙농목장 환경개선 캠페인]매일 함께하는 낙농목장 퇴비부숙 작업",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
     },
     {
       "id": "TsvbBhX1830",
       "title": "술막목장(경기 가평)",
-      "date": "2026-11-01"
+      "date": "2026-11-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
     },
     {
       "id": "Om4xLuc3_MI",
       "title": "온누리목장(충남 홍성)",
-      "date": "2026-10-01"
+      "date": "2026-10-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
     },
     {
       "id": "GcJtJffvhiI",
       "title": "온방목장(경기 여주)",
-      "date": "2026-10-01"
-    }
-  ],
-  "UCdjla8dRVVAi7rjYwE6x0uQ": [
+      "date": "2026-10-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
+    {
+      "id": "0Vdd8mjHXcY",
+      "title": "미소목장(경기 안성)",
+      "date": "2026-09-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
+    {
+      "id": "_z7cnjd8qEk",
+      "title": "용주목장(충남 서산)",
+      "date": "2026-09-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
+    {
+      "id": "RskTNX8mncg",
+      "title": "창화목장(강원 평창)",
+      "date": "2026-08-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
+    {
+      "id": "IOQPVYeNAy4",
+      "title": "억척목장(경기 고양)",
+      "date": "2026-07-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
+    {
+      "id": "vMHexpZ7HrY",
+      "title": "베테랑목장(경기 파주)",
+      "date": "2026-07-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
+    {
+      "id": "RM5HTWmr3oo",
+      "title": "[TV광고] 우유자조금 2026 TV광고 '우유는 신선식품입니다'",
+      "date": "2026-06-18",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
+    {
+      "id": "56oyGoG0p6M",
+      "title": "유옥목장(경기 평택)",
+      "date": "2026-06-01",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
+    {
+      "id": "fTc6lfGIb3Q",
+      "title": "[농식품부]올바른 구제역백신 접종요령",
+      "date": "2026-02-10",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
+    {
+      "id": "3GhMcOy_8IE",
+      "title": "번궁목장(충남 보령)",
+      "date": "2026-02-04",
+      "channel": "UCBhnOYsGd-W7ZpzOw5Qy2Fg"
+    },
     {
       "id": "0YMICBq96j8",
       "title": "제33회 유우군능력검정사업 전국평가대회 대상 수상농가 \"송촌목장\"",
-      "date": "2026-06-29"
+      "date": "2026-06-29",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
     },
     {
       "id": "cgYYkkBucdk",
       "title": "제 32회 유우군능력검정사업 전국평가대회 대상 수상 농가 \"장원목장\"",
-      "date": "2025-07-25"
+      "date": "2025-07-25",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
     },
     {
       "id": "dN6r5uDfFNY",
       "title": "한국홀스타인품평회 후대검정 딸소 부문 현장을 함께하세요⭐️",
-      "date": "2023-12-04"
+      "date": "2023-12-04",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
     },
     {
       "id": "EehZk4_vQaM",
       "title": "암소 유전체 분석 서비스? | 젖소개량",
-      "date": "2023-12-04"
+      "date": "2023-12-04",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
     },
     {
       "id": "qbyen8GtVvc",
       "title": "(주목★)수입정액의 국내 발현도는?ㅣ젖소개량",
-      "date": "2022-11-07"
+      "date": "2022-11-07",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
     },
     {
       "id": "iiP3obPaIxM",
       "title": "농협경제지주 젖소개량사업소 유우군능력검정사업 전국평가대회",
-      "date": "2022-04-25"
+      "date": "2022-04-25",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
+    },
+    {
+      "id": "2Y2zDhqsvi4",
+      "title": "(풀버젼)2020년도 유우군능력검정사업 전국평가대회",
+      "date": "2021-04-15",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
+    },
+    {
+      "id": "9Ea0UQtbmEw",
+      "title": "유우군능력검정 시스템 활용 방안",
+      "date": "2020-12-01",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
+    },
+    {
+      "id": "ENxd-JXGtXo",
+      "title": "경쟁력 있는 고능력우 사양",
+      "date": "2020-12-01",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
+    },
+    {
+      "id": "2FSGhszoK0Q",
+      "title": "젖소 인공수정 및 임신감정",
+      "date": "2020-11-25",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
+    },
+    {
+      "id": "pU4bJQYuF6E",
+      "title": "젖소씨수소 국내외 동향분석",
+      "date": "2020-11-25",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
+    },
+    {
+      "id": "iUNtmlUZ5o4",
+      "title": "생산성 향상을 위한 국내 환경에 맞는 개량방법",
+      "date": "2020-11-25",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
+    },
+    {
+      "id": "VlONShLR4H8",
+      "title": "젖소 번식관리 및 수태율 향상",
+      "date": "2020-11-25",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
+    },
+    {
+      "id": "1f_1xIE8ik4",
+      "title": "건강한 젖소관리 총론",
+      "date": "2020-11-25",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
+    },
+    {
+      "id": "Q9uCQvaV7yM",
+      "title": "경제수명 및 도태우분석 리포트 이용방법",
+      "date": "2020-09-04",
+      "channel": "UCdjla8dRVVAi7rjYwE6x0uQ"
     }
   ]
 }
