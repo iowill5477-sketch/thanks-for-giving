@@ -40,6 +40,12 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # 깃허브가 방금 올린 묶음을 못 찾는 일이 있어, 실패하면 잠시 뒤 한 번 더 한다
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
       - name: 못 받았으면 실패로 알리기
         if: steps.update.outcome == 'failure'
         run: exit 1
