@@ -1,5 +1,6 @@
 // 매일 아침 에이전트가 쓰는 요약(public/data/brief.json)을 검사한다.
 // 사람이 보지 않고 바로 공개되므로, 규칙에 맞지 않는 항목은 화면에 쓰지 않는다.
+import { checkCow } from './cow.js'
 import { NATION, REGIONS } from './disease.js'
 import { NEWS_CATEGORIES } from './news.js'
 
@@ -41,5 +42,6 @@ export function checkBrief(raw, today) {
     if (v.region !== undefined && ![...REGIONS, NATION].includes(v.region)) return '지역 이름이 틀림'
     return article(v, KEEP_DAYS.korean)
   })
-  return { overseas, korean: domestic, problems }
+  const cow = checkCow(raw?.cow, today)
+  return { overseas, korean: domestic, cow, problems: [...problems, ...cow.problems] }
 }

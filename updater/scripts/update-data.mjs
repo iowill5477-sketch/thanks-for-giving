@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import {
   DISEASE_DAYS, DISEASE_URLS, daysBefore, groupCases, mergeFmd, parseFmdData, parseFmdRelease, parseKahis,
 } from '../src/config/disease.js'
+import { ECONOMY_URLS, parseCost, parseMonths, yearMeans } from '../src/config/economy.js'
 import { HISTORY_MONTHS, MARKET_KEYS, MARKET_URLS, monthsBefore, pack, parseFao, parseFred, parseFx, toWonPerKg } from '../src/config/market.js'
 import { NEWS_KEEP_DAYS, NEWS_SOURCES, OVERSEAS_SOURCES, VIDEO_KEEP, YOUTUBE_CHANNELS } from '../src/config/media.js'
 import { koreanDate, mergeNews, parseFeed, parseOverseas } from '../src/config/news.js'
@@ -79,10 +80,22 @@ async function getFmd() {
   return data
 }
 
+// 낙농진흥회 통계: 연도별 생산비, 지난해와 올해 유대, 최근 두 해 달마다 짠 우유
+async function getEconomy() {
+  const year = Number(today.slice(0, 4))
+  const [cost, pay, milk] = await Promise.all([
+    getText(ECONOMY_URLS.cost).then(parseCost),
+    getText(ECONOMY_URLS.pay(year - 1, year)).then((html) => yearMeans(parseMonths(html, '전국'))),
+    getText(ECONOMY_URLS.milk(year - 2, year)).then((html) => parseMonths(html, '전체')),
+  ])
+  if ([cost, pay, milk].some((v) => Object.keys(v).length === 0)) throw new Error('표 형식이 아님')
+  return [{ cost, pay, milk }]
+}
+
 const RSS = /<rss|<rdf/i
 const from = monthsBefore(today, HISTORY_MONTHS)
 const PARSE = { fx: parseFx, corn: parseFred, soymeal: parseFred, dairy: parseFao }
-const [news, videos, overseas, market, disease, oldNews, oldVideos, oldHistory, oldDisease] = await Promise.all([
+const [news, videos, overseas, market, disease, economy, oldNews, oldVideos, oldHistory, oldDisease] = await Promise.all([
   collect(NEWS_SOURCES, async ({ name, url }) => parseFeed(await getXml(url, RSS), name)),
   collect(YOUTUBE_CHANNELS, async ({ id }) => parseVideos(await getXml(videoFeedUrl(id), /<feed/i), VIDEO_KEEP)),
   collect(OVERSEAS_SOURCES, async ({ name, url }) => parseOverseas(await getXml(url, RSS), name)),
@@ -92,6 +105,7 @@ const [news, videos, overseas, market, disease, oldNews, oldVideos, oldHistory, 
     return points
   }),
   collect([{ name: '소 전염병', key: 'cattle', get: getCattle }, { name: '구제역', key: 'fmd', get: getFmd }], ({ get }) => get()),
+  collect([{ name: '생산비·유대' }], getEconomy),
   load('news.json', { updated: null, items: [] }),
   load('videos.json', { items: [] }),
   load('history.json', { items: [] }),
@@ -126,6 +140,8 @@ const history = MARKET_KEYS.flatMap((key) => {
 })
 await writeFile(join(dir, 'history.json'), JSON.stringify({ updated: today, items: history }))
 console.log(`지표 ${history.length}개`)
+
+if (economy.length > 0) await save('economy.json', { updated: today, ...economy[0][1][0] })
 
 // 못 받은 쪽은 전에 받은 것을 그 날짜와 함께 그대로 둔다
 const parts = { ...oldDisease.parts }
