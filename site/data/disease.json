@@ -1,7 +1,7 @@
 {
   "parts": {
     "cattle": {
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "items": [
         {
           "disease": "결핵",
@@ -15,7 +15,7 @@
           "region": "충북",
           "place": "음성",
           "date": "2026-12-28",
-          "count": 7
+          "count": 4
         },
         {
           "disease": "럼피스킨",
@@ -29,7 +29,7 @@
           "region": "전남",
           "place": "보성",
           "date": "2026-12-24",
-          "count": 5
+          "count": 4
         },
         {
           "disease": "럼피스킨",
@@ -95,25 +95,25 @@
           "count": 4
         },
         {
-          "disease": "럼피스킨",
-          "region": "제주",
-          "place": "서귀포",
-          "date": "2026-12-17",
-          "count": 3
-        },
-        {
           "disease": "결핵",
           "region": "경북",
           "place": "구미",
           "date": "2026-12-17",
-          "count": 2
+          "count": 3
+        },
+        {
+          "disease": "럼피스킨",
+          "region": "제주",
+          "place": "서귀포",
+          "date": "2026-12-17",
+          "count": 1
         },
         {
           "disease": "럼피스킨",
           "region": "전남",
           "place": "나주",
           "date": "2026-12-16",
-          "count": 10
+          "count": 9
         },
         {
           "disease": "럼피스킨",
@@ -155,7 +155,7 @@
           "region": "전북",
           "place": "익산",
           "date": "2026-12-14",
-          "count": 3
+          "count": 2
         },
         {
           "disease": "럼피스킨",
@@ -165,16 +165,16 @@
           "count": 1
         },
         {
-          "disease": "결핵",
-          "region": "충북",
-          "place": "옥천",
+          "disease": "럼피스킨",
+          "region": "충남",
+          "place": "보령",
           "date": "2026-12-14",
           "count": 1
         },
         {
-          "disease": "럼피스킨",
-          "region": "충남",
-          "place": "보령",
+          "disease": "결핵",
+          "region": "충북",
+          "place": "옥천",
           "date": "2026-12-14",
           "count": 1
         },
@@ -218,7 +218,7 @@
           "region": "전남",
           "place": "장흥",
           "date": "2026-12-02",
-          "count": 3
+          "count": 2
         },
         {
           "disease": "럼피스킨",
@@ -243,22 +243,15 @@
         },
         {
           "disease": "럼피스킨",
-          "region": "경북",
-          "place": "청도",
-          "date": "2026-11-30",
-          "count": 1
-        },
-        {
-          "disease": "럼피스킨",
-          "region": "전북",
-          "place": "군산",
-          "date": "2026-11-30",
+          "region": "충남",
+          "place": "당진",
+          "date": "2026-12-01",
           "count": 1
         }
       ]
     },
     "fmd": {
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "items": [
         {
           "disease": "구제역",
