@@ -1,6 +1,30 @@
 {
-  "date": "2026-12-30",
+  "date": "2027-01-02",
   "overseas": [
+    {
+      "title": "영국 아를라, 1월 우유값 거의 그대로",
+      "note": "유업체 아를라가 2027년 1월 영국 우유값을 리터당 0.11펜스만 올렸습니다.",
+      "view": "해외 우유값 흐름을 볼 때 참고할 만합니다. 우리 유대에 바로 닿는 일은 아닙니다.",
+      "source": "eDairy News",
+      "date": "2026-12-31",
+      "link": "https://en.edairynews.com/arla-uk-milk-price-holds-for-january-2027-with-0-11ppl-lift/"
+    },
+    {
+      "title": "미국 10월 낙농 수익 나아졌지만 지난해엔 못 미쳐",
+      "note": "미국 낙농의 10월 수익 여건이 전보다 나아졌습니다. 다만 2025년 수준에는 아직 못 미칩니다.",
+      "view": "미국 농가의 형편은 앞으로의 우유 생산과 수출 물량을 가늠하는 단서입니다.",
+      "source": "eDairy News",
+      "date": "2026-12-31",
+      "link": "https://en.edairynews.com/u-s-dairy-margins-improve-in-october-yet-trail-2025-levels/"
+    },
+    {
+      "title": "독일 낙농가, 10년 새 33.9% 줄어",
+      "note": "독일 통계청 자료에서 지난 10년 동안 낙농 농가가 33.9% 줄었습니다.",
+      "view": "낙농가가 줄어드는 흐름은 우리만의 일이 아닙니다.",
+      "source": "eDairy News",
+      "date": "2026-12-31",
+      "link": "https://en.edairynews.com/destatis-german-dairy-farms-drop-33-9-over-the-past-decade/"
+    },
     {
       "title": "미국 11월 우유 생산 2.5% 늘어",
       "note": "미국 젖소가 1년 새 19만6천 마리 늘어 975만5천 마리가 됐습니다. 마리당 생산량도 조금 늘었습니다.",
@@ -8,14 +32,6 @@
       "source": "eDairy News",
       "date": "2026-12-29",
       "link": "https://en.edairynews.com/larger-u-s-dairy-herd-lifts-november-milk-production-up-2-5/"
-    },
-    {
-      "title": "영국 낙농가 1년 새 280곳 줄어, 생산도 3% 감소 전망",
-      "note": "남은 낙농가는 6,730곳입니다. 비료·사료·연료값이 오르고 우유값은 내려 버티기 어려워졌습니다.",
-      "view": "생산비는 오르고 우유값은 눌리는 어려움은 해외도 비슷합니다.",
-      "source": "eDairy News",
-      "date": "2026-12-29",
-      "link": "https://en.edairynews.com/british-milk-production-set-to-drop-400m-litres-as-280-farmers-exit/"
     },
     {
       "title": "캐나다 온타리오 쿼터, 사려는 물량의 0.1%도 안 나와",
@@ -40,22 +56,6 @@
       "source": "eDairy News",
       "date": "2026-12-27",
       "link": "https://en.edairynews.com/global-dairy-prices-drop-3-at-gdt-event-418-ending-2026-softer"
-    },
-    {
-      "title": "유럽, 중국의 유제품 관세를 세계무역기구에 제소",
-      "note": "중국이 2월부터 유럽산 치즈·크림에 7.4%와 11.7%의 관세를 매기고 있습니다.",
-      "view": "중국 길이 막힌 유럽 유제품이 다른 나라로 향할 수 있어 지켜볼 일입니다.",
-      "source": "DairyReporter",
-      "date": "2026-12-23",
-      "link": "https://www.dairyreporter.com/Article/2026/12/23/eu-takes-china-to-world-trade-organization-over-dairy-tariffs/"
-    },
-    {
-      "title": "2027년 세계 우유 생산, 늘어나는 속도 느려질 듯",
-      "note": "라보은행은 유럽 생산이 연초에 줄고, 미국·뉴질랜드·중국은 늘어날 것으로 봤습니다.",
-      "view": "공급이 넘치던 흐름이 조금 풀릴 수 있다는 전망입니다.",
-      "source": "DairyReporter",
-      "date": "2026-12-17",
-      "link": "https://www.dairyreporter.com/Article/2026/12/17/global-milk-production-growth-set-to-slow-unevenly-in-2027/"
     }
   ],
   "korean": [
